@@ -5551,8 +5551,21 @@ function loop(now){
 }
 // start even if web fonts never finish loading (offline / in-app viewers)
 Promise.race([Promise.all([document.fonts?document.fonts.ready:Promise.resolve(),heroReady]),new Promise(r=>setTimeout(r,2500))]).then(()=>requestAnimationFrame(loop));
+// ホーム画面のアプリ（PWA）で横向きにしたら「縦にしてね」を出して一時停止（iPhoneは向きを固定できないため）
+(function(){
+  const app=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;
+  const land=matchMedia('(orientation: landscape)');
+  const chk=()=>{const rot=document.getElementById('rot');if(!rot)return;const on=app()&&MOB()&&land.matches;rot.hidden=!on;
+    if(on&&state==='play'&&!pauseFlag){pauseFlag=true;stopMusic()}};
+  if(land.addEventListener)land.addEventListener('change',chk);addEventListener('resize',chk);addEventListener('orientationchange',()=>setTimeout(chk,200));addEventListener('DOMContentLoaded',chk);chk();
+})();
 })();
 </script>
+<div id="rot" hidden><img src="apple-touch-icon.png" alt="" width="120" height="120"><p>縦にしてね</p></div>
+<style>#rot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#ffe8f2;color:#5a2a5a;font:22px 'Mochiy Pop One','DotGothic16',sans-serif;touch-action:none}
+#rot img{width:120px;height:120px;border-radius:26px;image-rendering:pixelated;animation:rotHint 1.6s ease-in-out infinite}
+#rot p{margin:0}
+@keyframes rotHint{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}</style>
 </body>
 </html>
 
