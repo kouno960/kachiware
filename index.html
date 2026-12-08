@@ -28,8 +28,9 @@ body{background:var(--page);color:var(--ink);font-family:"DotGothic16",system-ui
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overflow:hidden;overscroll-behavior:none}
 .coarse body,body.coarse{touch-action:none;position:fixed;inset:0;gap:0;justify-content:flex-start}
-/* ホーム画面のアプリ（ステータスバー透明）でも、時計・電池の下や画面下のバーにゲームが潜らないよう空ける */
-body.coarse{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ホーム画面のアプリ（ステータスバー透明）でも、時計・電池の下や画面下のバーにゲームが潜らないよう空ける。
+   iPhoneは時計の下にもぼかしがかかるので、上はステータスバーの1.4倍空ける（Safariで開いたときは0のまま） */
+body.coarse{box-sizing:border-box;padding-top:calc(env(safe-area-inset-top,0px) * 1.4);padding-bottom:env(safe-area-inset-bottom,0px)}
 #wrap{position:relative;line-height:0;box-shadow:0 0 0 4px var(--panel)}
 canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;max-width:100%}
 #help{font-size:13px;line-height:1.6;text-align:center;padding:0 12px;margin:0}
