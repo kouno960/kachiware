@@ -5775,6 +5775,19 @@ const sosui1Img=mood=>{const im=SOSUI1[mood]||SOSUI1.angry;return im.complete&&i
 function drawSosui1(face,fl,mood){const w=24.1,h=w*480/442,key=SOSUI1[mood]?mood:'angry'; // 右向きの時は左右反転
   let im=SOSUI1[key];if(fl){if(!SOSUI1W[key]){const wc=SOSUI1W[key]=document.createElement('canvas');wc.width=442;wc.height=480;const c=wc.getContext('2d');c.drawImage(im,0,0,442,480);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(255,255,255,.8)';c.fillRect(0,0,442,480)}im=SOSUI1W[key]}
   ctx.save();if(face>0)ctx.scale(-1,1);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(im,-2-w/2,1.8-h/2,w,h);ctx.restore()}
+function drawSosuiRibbon(face){ // 初代総スイ監督の頭のリボン（頭のふちに結ぶ。左向きの時は右上、右向きの時は左上）
+  ctx.save();if(face>0)ctx.scale(-1,1);ctx.translate(14.6,-12.6);ctx.rotate(0.65);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  const ink=()=>{ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=0.9;ctx.stroke()};
+  for(const k of[-1,1]){ // たれ
+    ctx.beginPath();ctx.moveTo(k*0.6,0.4);ctx.quadraticCurveTo(k*3.6,3,k*5.2,6.6);ctx.lineTo(k*3.3,6.3);ctx.lineTo(k*2.1,8.2);ctx.quadraticCurveTo(k*1.2,4.4,-k*0.4,1);ctx.closePath();ctx.fillStyle='#e03a72';ink()}
+  for(const k of[-1,1]){ // 輪
+    ctx.beginPath();ctx.moveTo(0,-0.8);ctx.bezierCurveTo(k*2.5,-4.2,k*6,-7.2,k*8.6,-6.4);ctx.bezierCurveTo(k*10.6,-5.6,k*10.4,3.4,k*8.8,4.8);ctx.bezierCurveTo(k*6.6,6,k*2.6,3,0,1.2);ctx.closePath();ctx.fillStyle='#ff5a8a';ink();
+    ctx.strokeStyle='#c8306a';ctx.lineWidth=0.7;ctx.beginPath();ctx.moveTo(k*2.4,-1);ctx.quadraticCurveTo(k*4.2,-2.4,k*5.8,-2.6);ctx.moveTo(k*2.4,0.9);ctx.quadraticCurveTo(k*4,1.9,k*5.4,1.9);ctx.stroke(); // しわ
+    ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(k*7,-4.4,1.5,0.7,k*-0.25,0,7);ctx.fill()} // つや
+  ctx.beginPath();ctx.ellipse(0,0,2.1,2.5,0,0,7);ctx.fillStyle='#ff8cb4';ink(); // 結び目
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.ellipse(-0.5,-1,0.7,0.5,0,0,7);ctx.fill();
+  ctx.restore()}
 function drawGiant(b,cx){ // giant まちち: watermelon head with tiara and bow, white wings, pink ball gown
   const g=game,st=b.st,X=Math.round(b.gx-cx),FY=12*T,t=b.anim,cy=g.camy||0;
   ctx.save();if(!b.mini){ctx.beginPath();ctx.rect(0,cy,VW,VH);ctx.clip()}
@@ -5838,7 +5851,7 @@ function drawGiant(b,cx){ // giant まちち: watermelon head with tiara and bow
   R(-8,-24,16,3,'#e8eef8');for(const k of[-8,-3,2])R(k+1,-27,3,3,'#e8eef8');R(-1,-30,3,6,'#e8eef8');R(0,-28,1,2,'#ff5a8a');R(-6,-25,2,2,'#9ad0ff');R(5,-25,2,2,'#9ad0ff'); // tiara
   if(rg){R(-8,-24,16,1,'#ffe14a');R(0,-28,1,2,'#ffe14a')} // 本気モード: ティアラが金色に
   if(!b.mini&&((t>>3)%10<2||st==='tiara')){R(-2,-33,5,1,'#ffffff');R(0,-35,1,5,'#ffffff')} // ティアラのきらめき
-  R(10,-19,6,5,'#ff7aa8');R(16,-20,6,5,'#ff7aa8');R(15,-18,2,3,'#c8306a'); // bow
+  drawSosuiRibbon(face);
   if(!ill){R(-11,-7,3,1,C.ink);R(8,-7,3,1,C.ink)} // lashes
   if(st==='tired'&&!ill){R(16,-10,2,4,'#9ad0ff');R(17,-12,1,2,'#9ad0ff');R(-19,-6,2,3,'#9ad0ff')} // sweat
   ctx.restore();
